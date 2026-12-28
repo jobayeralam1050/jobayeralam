@@ -1,0 +1,109 @@
+---
+layout: base.njk
+---
+{% set p = site.profile %}{% set ph = site.settings.show_placeholders %}
+
+<section id="home" class="hero wrap">
+  <img src="{{ p.photo | url }}" width="640" height="823" alt="Portrait of {{ p.name }}" fetchpriority="high">
+  <div>
+    <h1>{{ p.name }}</h1>
+    <p class="role">{{ p.role }}<br>{{ p.institution }}</p>
+    <p class="identity">{{ p.identity }}</p>
+    <p>{{ p.intro }}</p>
+    <h2 class="mini">Research interests</h2>
+    <ul class="interests">{% for i in site.interests %}<li>{{ i }}</li>{% endfor %}</ul>
+    <p class="actions">
+      <a class="btn solid" href="#about">Explore Profile</a>
+      <a class="btn" href="{{ p.cv | url }}" download>Download CV</a>
+      {% if site.links.email %}<a class="btn" href="mailto:{{ site.links.email }}">Email</a>{% elif ph %}<span class="btn todo">Email: to be added</span>{% endif %}
+      {% if site.links.linkedin %}<a class="btn" href="{{ site.links.linkedin }}" target="_blank" rel="noopener me">LinkedIn</a>{% elif ph %}<span class="btn todo">LinkedIn: to be added</span>{% endif %}
+    </p>
+  </div>
+</section>
+
+<section id="about"><div class="wrap"><h2>About</h2>
+  {% for t in site.about %}<p>{{ t }}</p>{% endfor %}
+</div></section>
+
+<section id="education"><div class="wrap"><h2>Education</h2>
+  <ol class="timeline">{% for e in site.education %}
+    <li>{% if e.period %}<p class="when">{{ e.period }}</p>{% endif %}<h3>{{ e.degree }}</h3><p>{{ e.place }}</p><p class="meta">{{ e.result }}</p></li>{% endfor %}
+  </ol>
+</div></section>
+
+<section id="research"><div class="wrap"><h2>Research</h2>
+  <h3 class="sub">Conference research</h3>
+  {% for x in site.publications | by("conference") %}
+  <article class="card"><h4>{{ x.title }}</h4><p class="meta">{{ x.authors }} · {{ x.venue }}</p><p>{{ x.summary }}</p></article>{% endfor %}
+  <h3 class="sub">Field research experience</h3>
+  <ol class="timeline">{% for r in site.field_research %}
+    <li>{% if r.period %}<p class="when">{{ r.period }}</p>{% endif %}<h4>{{ r.title }}</h4><p>{{ r.org }}</p><p class="meta">{{ r.description }}</p></li>{% endfor %}
+  </ol>
+</div></section>
+
+<section id="publications"><div class="wrap"><h2>Publications &amp; Academic Contributions</h2>
+  <p class="meta">Each entry shows its current status. Listing a work here does not mean it has been published.</p>
+  {% for g in [["conference","Research and Conference Papers"],["opinion","Opinion Articles"],["newspaper","Newspaper Publications"],["working","Working Papers"],["ongoing","Ongoing Research"]] %}
+  {% set list = site.publications | by(g[0]) %}
+  {% if list.length or ph %}<h3 class="sub">{{ g[1] }}</h3>{% endif %}
+  {% if list.length %}<ol class="numbered">{% for x in list %}
+    <li class="card"><h4>{% if x.link %}<a href="{{ x.link }}" target="_blank" rel="noopener">{{ x.title }}</a>{% else %}{{ x.title }}{% endif %}</h4>
+      <p class="meta">{{ x.authors }}{% if x.venue %} · {{ x.venue }}{% elif ph %} · <span class="todo">Publication: to be added</span>{% endif %}{% if x.date %} · {{ x.date }}{% elif ph %} · <span class="todo">Date: to be added</span>{% endif %}</p>
+      <p><span class="tag">{{ x.status }}</span></p><p>{{ x.summary }}</p>
+      {% if x.link %}<a class="more" href="{{ x.link }}" target="_blank" rel="noopener">Read more →</a>{% elif ph %}<span class="todo">Link: to be added</span>{% endif %}
+    </li>{% endfor %}</ol>
+  {% elif ph %}<p class="empty">No entries yet.</p>{% endif %}
+  {% endfor %}
+</div></section>
+
+{% macro roles(list, ph) %}
+  <ol class="timeline">{% for r in list %}
+    <li class="role-card">{% if r.logo %}<img class="logo" src="{{ r.logo | url }}" alt="{{ r.org }} logo" loading="lazy">{% endif %}
+      {% if r.period %}<p class="when">{{ r.period }}</p>{% endif %}<h3>{{ r.title }}</h3><p>{{ r.org }}</p>
+      {% if r.responsibilities.length %}<h4 class="mini">Responsibilities</h4><ul>{% for i in r.responsibilities %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}
+      {% if r.achievements.length %}<h4 class="mini">Activities and achievements</h4><ul>{% for i in r.achievements %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}
+    </li>{% endfor %}
+  </ol>
+{% endmacro %}
+
+<section id="experience"><div class="wrap"><h2>Professional Experience</h2>{{ roles(site.experience, ph) }}</div></section>
+<section id="leadership"><div class="wrap"><h2>Leadership &amp; Organizations</h2>{{ roles(site.leadership, ph) }}</div></section>
+
+<section id="engagements"><div class="wrap"><h2>Conferences, Workshops &amp; Training</h2>
+  <ul class="rows">{% for e in site.engagements %}<li><span class="tag">{{ e.label }}</span><span>{{ e.title }}{% if e.date and e.date not in e.title %} <span class="meta">({{ e.date }})</span>{% endif %}</span></li>{% endfor %}</ul>
+</div></section>
+
+<section id="activities"><div class="wrap"><h2>Activities &amp; Participation</h2>
+  <div class="grid">{% for a in site.activities %}<div class="card"><h3>{{ a.group }}</h3><ul>{% for i in a.items %}<li>{{ i }}</li>{% endfor %}</ul></div>{% endfor %}</div>
+</div></section>
+
+<section id="skills"><div class="wrap"><h2>Skills</h2>
+  <dl class="skills">{% for s in site.skills %}<dt>{{ s.group }}</dt><dd>{% for i in s.items %}<span class="chip">{{ i }}</span>{% endfor %}</dd>{% endfor %}</dl>
+</div></section>
+
+<section id="writing"><div class="wrap"><h2>Writing &amp; Editorial</h2>
+  {% for g in [["newspaper","Newspaper Articles"],["opinion","Opinion Pieces"],["commentary","Economic Commentary"],["editorial","Editorial Contributions"],["other","Other Essays and Writing"]] %}
+  {% set list = site.writing | by(g[0]) %}
+  {% if list.length or ph %}<h3 class="sub">{{ g[1] }}</h3>{% endif %}
+  {% for w in list %}<article class="card"><h4>{{ w.title }}</h4>
+    <p class="meta">{% if w.publication %}{{ w.publication }}{% elif ph %}<span class="todo">Publication: to be added</span>{% endif %}{% if w.date %} · {{ w.date }}{% elif ph %} · <span class="todo">Date: to be added</span>{% endif %}</p>
+    <p>{{ w.description }}</p>
+    {% if w.link %}<a class="more" href="{{ w.link }}" target="_blank" rel="noopener">Read Article →</a>{% elif ph %}<span class="todo">Read Article link: to be added</span>{% endif %}
+  </article>{% else %}{% if ph %}<p class="empty">No entries yet.</p>{% endif %}{% endfor %}
+  {% endfor %}
+  <h3 class="sub">Editorial Leadership, Magazine &amp; Publication Projects</h3>
+  {% for e in site.editorial %}<article class="card"><h4>{{ e.title }}, {{ e.org }}</h4>{% if e.period %}<p class="meta">{{ e.period }}</p>{% endif %}{% if e.description %}<p>{{ e.description }}</p>{% endif %}{% if e.link %}<a class="more" href="{{ e.link }}" target="_blank" rel="noopener">View →</a>{% endif %}</article>{% endfor %}
+</div></section>
+
+<section id="blog"><div class="wrap"><h2>Blog</h2>
+  {% for post in collections.posts %}{% if loop.index0 < 3 %}<article class="entry"><p class="when">{{ post.date | nice }}</p><h3><a href="{{ post.url | url }}">{{ post.data.title }}</a></h3><p>{{ post.data.description }}</p></article>{% endif %}
+  {% else %}<p class="empty">Posts on economics, development, public policy and research will appear here.</p>{% endfor %}
+  <p><a class="more" href="{{ '/blog/' | url }}">All posts →</a></p>
+</div></section>
+
+<section id="contact"><div class="wrap"><h2>Contact</h2>
+  <p>Department of Economics, {{ p.institution }}, Bangladesh.</p>
+  {% if site.links.phone %}<p>Phone: {{ site.links.phone }}</p>{% endif %}
+  {% include "social.njk" %}
+  <p class="actions"><a class="btn solid" href="{{ p.cv | url }}" download>Download CV</a></p>
+</div></section>
