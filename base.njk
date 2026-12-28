@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% set p = site.profile %}
+<title>{% if title %}{{ title }} | {% endif %}{{ p.name }}{% if not title %} | Economics, Research and Writing{% endif %}</title>
+<meta name="description" content="{{ description or (p.name + ', Economics undergraduate at ' + p.institution + '. Research, writing, experience and student leadership.') }}">
+<meta name="theme-color" content="#172B46">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ title or p.name }}">
+<meta property="og:description" content="{{ p.role }}, {{ p.institution }}">
+{% if site.settings.site_url %}<link rel="canonical" href="{{ site.settings.site_url }}{{ page.url | url }}">
+<meta property="og:image" content="{{ site.settings.site_url }}{{ p.photo | url }}">{% endif %}
+<link rel="icon" href="{{ '/favicon.svg' | url }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ '/assets/style.css' | url }}">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":{{ p.name | dump | safe }},"affiliation":{"@type":"CollegeOrUniversity","name":{{ p.institution | dump | safe }}},"knowsAbout":{{ site.interests | dump | safe }}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% set home = '/' | url %}
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="{{ home }}#home">Jobayer<span>.</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="{{ home }}#home">Home</a></li>
+        <li><a href="{{ home }}#about">About</a></li>
+        <li><a href="{{ home }}#education">Education</a></li>
+        <li class="drop"><a href="{{ home }}#research">Research</a><button aria-label="Research menu" aria-expanded="false">▾</button>
+          <ul>
+            <li><a href="{{ home }}#research">Research experience</a></li>
+            <li><a href="{{ home }}#publications">Publications</a></li>
+          </ul></li>
+        <li class="drop"><a href="{{ home }}#experience">Experience</a><button aria-label="Experience menu" aria-expanded="false">▾</button>
+          <ul>
+            <li><a href="{{ home }}#experience">Professional</a></li>
+            <li><a href="{{ home }}#leadership">Leadership</a></li>
+            <li><a href="{{ home }}#engagements">Conferences &amp; training</a></li>
+            <li><a href="{{ home }}#activities">Activities</a></li>
+          </ul></li>
+        <li><a href="{{ home }}#skills">Skills</a></li>
+        <li class="drop"><a href="{{ home }}#writing">Writing</a><button aria-label="Writing menu" aria-expanded="false">▾</button>
+          <ul>
+            <li><a href="{{ home }}#writing">Writing &amp; editorial</a></li>
+            <li><a href="{{ '/blog/' | url }}">Blog</a></li>
+          </ul></li>
+        <li><a href="{{ home }}#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme" aria-label="Switch light or dark mode">◐</button>
+  </div>
+</header>
+<main id="main">{% if isPost %}<article class="wrap post"><p class="when">{{ page.date | nice }}</p><h1>{{ title }}</h1>{{ content | safe }}<p><a class="more" href="{{ "/blog/" | url }}">← All posts</a></p></article>{% else %}{{ content | safe }}{% endif %}</main>
+<footer>
+  <div class="wrap">
+    {% include "social.njk" %}
+    <p>© {% year %} {{ p.name }}. All rights reserved.</p>
+  </div>
+</footer>
+<a class="to-top" href="#top" aria-label="Back to top">↑</a>
+<script src="{{ '/assets/site.js' | url }}" defer></script>
+</body>
+</html>

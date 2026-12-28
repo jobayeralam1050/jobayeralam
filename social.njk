@@ -1,0 +1,7 @@
+<ul class="social">
+{%- set l = site.links %}
+{%- for item in [["Email", l.email, "mailto:"], ["LinkedIn", l.linkedin, ""], ["Google Scholar", l.scholar, ""], ["ORCID", l.orcid, ""], ["ResearchGate", l.researchgate, ""], ["GitHub", l.github, ""]] %}
+  {%- if item[1] %}<li><a href="{{ item[2] }}{{ item[1] }}"{% if not item[2] %} target="_blank" rel="noopener me"{% endif %}>{{ item[0] }}</a></li>
+  {%- elif site.settings.show_placeholders %}<li><span class="todo" title="Not added yet">{{ item[0] }}</span></li>{% endif %}
+{%- endfor %}
+</ul>
